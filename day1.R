@@ -6,16 +6,18 @@
 
 library(tidyverse)
 
-# Day 1 - Part 1
-
-
 # Load input
 input <- read_delim("input_day1.txt", delim = ",", col_names = "id")
+
+
+
+# Day 1 - Part 1
 
 # Find 3 most common IDs and multiply together
 prep <- input |> group_by(id) |> 
                  count(sort = T) |> 
                  ungroup() 
+
 
 ans1 <- prep |> slice_head(n = 3) |> 
                 summarise(answer = prod(id))
